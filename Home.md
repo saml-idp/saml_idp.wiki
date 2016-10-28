@@ -72,8 +72,8 @@ I don't understand why but when I moved my staging server, on a hunch, over to p
 In the directory config/initializers you want to create saml.rb with the contents that Jon describes on the home page.  Don't screw up and put it in config as I did or you'll then spend quite a bit of time scratching your head going "why aren't my changes showing up".  Initializers are loaded ONLY at startup so shut down your script/server and then restart it.  And go back to the /saml/metadata url and you'll likely get this error:
 
     
-OpenSSL::PKey::RSAError in SamlIdpController#show
-Neither PUB key nor PRIV key: nested asn1 error
+    OpenSSL::PKey::RSAError in SamlIdpController#show
+    Neither PUB key nor PRIV key: nested asn1 error
 
 Despite being an error, that's actually a huge win since it indicates progress.  I'm off to solve that now.
 
