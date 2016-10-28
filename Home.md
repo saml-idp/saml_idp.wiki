@@ -55,15 +55,17 @@ Note: You are going to need to define a class method called by_email on your use
 
 # Step 3 - Test the Controller in Development Mode
 
-Goto http://localhost:YOUR_PORT/saml/metadata 
+Goto:
+
+    http://localhost:YOUR_PORT/saml/metadata 
 
 And you should see some big XML response.  If you do then this is actually working.
 
 # Step 4 - Note This Only Works in Production and Development
 
-Don't try and run this on a staging server -- it doesn't work and you will get undefined method `make_response!' for SamlIdpController:Class
+Don't try and run this on a staging server -- it doesn't work and you will get this error: **undefined method `make_response!' for SamlIdpController:Class**
 
-I don't understand why but when I moved my staging server, on a hunch, over to production it worked perfectly.  Welcome to bizarroville.
+I don't understand why but when I moved my staging server, on a hunch, over to production it worked perfectly.  Welcome to bizarroville; crap happens.
 
 # Step 5 - Getting Your Data Into the /saml/metadata url 
 
