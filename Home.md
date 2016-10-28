@@ -16,10 +16,10 @@ to Gemfile and then bundle install
 
 # Step 1 - Add To Your Routes file
 
-get '/saml/auth' => 'saml_idp#new'
-get '/saml/metadata' => 'saml_idp#show'
-post '/saml/auth' => 'saml_idp#create'
-match '/saml/logout' => 'saml_idp#logout', via: [:get, :post, :delete]
+    get '/saml/auth' => 'saml_idp#new'
+    get '/saml/metadata' => 'saml_idp#show'
+    post '/saml/auth' => 'saml_idp#create'
+    match '/saml/logout' => 'saml_idp#logout', via: [:get, :post, :delete]
 
 # Step 2 - Create a Controller and It is inherit not Include for Your Controller
 
