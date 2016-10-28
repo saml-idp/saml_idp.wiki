@@ -8,6 +8,12 @@ Here's what I have found to be the process for building an IdP:
 
 # Step 0 - Install the Gem
 
+Add this:
+
+    gem 'saml_idp'
+
+to Gemfile and then bundle install
+
 # Step 1 - Add To Your Routes file
 
 get '/saml/auth' => 'saml_idp#new'
