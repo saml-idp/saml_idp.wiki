@@ -75,7 +75,9 @@ In the directory config/initializers you want to create saml.rb with the content
     OpenSSL::PKey::RSAError in SamlIdpController#show
     Neither PUB key nor PRIV key: nested asn1 error
 
-Despite being an error, that's actually a huge win since it indicates progress.  I'm off to solve that now.
+Despite being an error, that's actually a huge win since it indicates progress.  
+
+The solution is obvious -- in the big initializer that you added you need to customize it with the certificate and the secret key.  If you're in development mode then browse the source code for the gem and open the file default.rb.  Copy and paste the cert and secret key into the initializer.  Save.  Close.  Restart your server and then goto the /saml/metadata url and you should see your data (if you customized it) appearing in the xml response.
 
 # Step 5 - Getting Your Data Into the /saml/metadata url 
 
