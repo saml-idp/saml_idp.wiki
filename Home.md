@@ -89,7 +89,7 @@ The solution is obvious -- in the big initializer that you added you need to cus
 
 **NOTE**: THIS IS ABSOLUTELY INSECURE.  UNDERSTAND THAT AND DON'T DEPLOY WITH A CERT WHICH YOU PULLED OFF OF GITHUB.  YOU NEED TO REGENERATE THE CERT AND I HAVEN'T WRITTEN THAT DOCUMENTATION YET.
 
-Step 6.  You May Need to Fork This Gem Yourself
+# Step 6.  You May Need to Fork This Gem Yourself
 
 So the way that SAML works is like this:
 
