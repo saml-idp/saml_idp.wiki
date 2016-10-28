@@ -51,6 +51,8 @@ Change the include mentioned to the readme to an inherit - See: [https://github.
       private :idp_logout
     end
 
+Note: You are going to need to define a class method called by_email on your user model for this to work.
+
 # Step 3 - Test the Controller in Development Mode
 
 Goto http://localhost:YOUR_PORT/saml/metadata 
