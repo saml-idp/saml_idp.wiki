@@ -10,46 +10,51 @@ Here's what I have found to be the process for building an IdP:
 
 Add this:
 
+```ruby
     gem 'saml_idp'
+```
 
 to Gemfile and then bundle install
 
 # Step 1 - Add To Your Routes file
 
+```ruby
     get '/saml/auth' => 'saml_idp#new'
     get '/saml/metadata' => 'saml_idp#show'
     post '/saml/auth' => 'saml_idp#create'
     match '/saml/logout' => 'saml_idp#logout', via: [:get, :post, :delete]
+```
 
 # Step 2 - Create a Controller and It is inherit not Include for Your Controller
 
 Change the include mentioned to the readme to an inherit - See: [https://github.com/sportngin/saml_idp/issues/57](https://github.com/sportngin/saml_idp/issues/57)
 
+```ruby
+  class SamlIdpController < SamlIdp::IdpController
 
-    class SamlIdpController < SamlIdp::IdpController
-
-      def idp_authenticate(email, password) # not using params intentionally
-        user = User.by_email(email).first
-        user && user.valid_password?(password) ? user : nil
-      end
-      private :idp_authenticate
-
-      def idp_make_saml_response(found_user) # not using params intentionally
-        # NOTE encryption is optional
-        encode_response found_user, encryption: {
-          cert: saml_request.service_provider.cert,
-          block_encryption: 'aes256-cbc',
-          key_transport: 'rsa-oaep-mgf1p'
-        }
-      end
-      private :idp_make_saml_response
-
-      def idp_logout
-        user = User.by_email(saml_request.name_id)
-        user.logout
-      end
-      private :idp_logout
+    def idp_authenticate(email, password) # not using params intentionally
+      user = User.by_email(email).first
+      user && user.valid_password?(password) ? user : nil
     end
+    private :idp_authenticate
+
+    def idp_make_saml_response(found_user) # not using params intentionally
+      # NOTE encryption is optional
+      encode_response found_user, encryption: {
+        cert: saml_request.service_provider.cert,
+        block_encryption: 'aes256-cbc',
+        key_transport: 'rsa-oaep-mgf1p'
+      }
+    end
+    private :idp_make_saml_response
+
+    def idp_logout
+      user = User.by_email(saml_request.name_id)
+      user.logout
+    end
+    private :idp_logout
+  end
+```
 
 Note: You are going to need to define a class method called by_email on your user model for this to work.
 
@@ -80,7 +85,7 @@ Despite being an error, that's actually a huge win since it indicates progress.
 The solution is obvious -- in the big initializer that you added you need to customize it with the certificate and the secret key.  Here's what to do:
 
 1.  Find the gem's source code with bundle show saml_idp
-2.  Browse the source code for the gem and open the file default.rb; it is in there, just look at the file tree or use a fuzzy finder function.   
+2.  Browse the source code for the gem and open the file default.rb; it is in there, just look at the file tree or use a fuzzy finder function.
 3.  Copy and paste the cert and secret key into the initializer.  
 4.  Edit the initializer and adjust things like your contact info, url structure, etc.
 5.  Save.  
