@@ -170,7 +170,7 @@ Most important view for SAML IdP is following auto submit form that submit SAML 
 
 2. To implement security validation feature on your controller
    Most of common security validations are listed in OWASP SAML Security page. We would suggest to implement required one for your IdP.
-   [SAML Security Cheat Sheet]<https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html>
+   [SAML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html)
    Recommending to implement: "AuthnRequest(ID, SP)" from Validate Protocol Usage.
 
 3. We highly recommended that store your private key in very secure place such as KMS.
