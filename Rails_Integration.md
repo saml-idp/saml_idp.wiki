@@ -73,7 +73,7 @@ You might want to use Redis for your session storage or override Devise function
 
     def idp_make_saml_response(person)
       # NOTE encryption is optional
-      encode_response found_user, encryption: {
+      encode_response person, encryption: {
         cert: saml_request.service_provider.cert,
         block_encryption: 'aes256-cbc',
         key_transport: 'rsa-oaep-mgf1p'
