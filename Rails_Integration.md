@@ -1,4 +1,4 @@
-# How to integrate with Rails app
+# How to integrate with a Rails app
 
 ## Add gem into your Gemfile
 
@@ -17,10 +17,10 @@
 
 ## Create your new controller for your SAML IdP feature
 
-Following example is shows only shows that required methods you need to define in your controller.
-If you are Devise user please properly use Devise methods for authentication of your users.
+The following example only shows the required methods you need to define in your controller.
+If you are a Devise user, please properly use Devise methods for the authentication of your users.
 
-Note: For Devise user please aware of that SAML request could be more that 4Kb if you are using `cookie` for your session storage.
+Note: For Devise user, please be aware that the SAML request could be more than 4Kb if you are using `cookie` for your session storage.
 You might want to use Redis for your session storage or override Devise function `store_location_for` to store SAML request to different places.
 
 ```ruby
@@ -83,12 +83,12 @@ You might want to use Redis for your session storage or override Devise function
   end
 ```
 
-## Create your view for GET request (SAML SP initiated request)
+## Create your view for GET request (SAML SP-initiated request)
 
-Following sample views are used as SAML GET request and mimic POST request for your SAML controller
-Or if you want to handle GET request in your new action with your own login you don't need to use form.
+The following sample views are used as a SAML GET request and mimic a POST request for your SAML controller
+Or if you want to handle a GET request in your new action with your own login, you don't need to use a form.
 
-Without Devise gem you probably need to authenticate your user with your own login form.
+Without the Devise gem, you probably need to authenticate your user with your own login form.
 
 ```ruby
 # saml_idp/idp/new
@@ -121,7 +121,7 @@ Without Devise gem you probably need to authenticate your user with your own log
 </html>
 ```
 
-If you are Devise user you following sample view will help to mimic GET request automatically as POST request.
+If you are a Devise user you following sample view will help to mimic a GET request automatically as a POST request.
 
 ```ruby
 # saml_idp/idp/new
@@ -142,7 +142,8 @@ If you are Devise user you following sample view will help to mimic GET request 
 
 ## Create view for POST request (SAML Response)
 
-Most important view for SAML IdP is following auto submit form that submit SAML response to SAML SP via browser.
+The most important view for SAML IdP is the following auto submit form that submit SAML response to the SAML SP via browser.
+This is a minimal example of auto submit form, you can override the form in your Rails app to creating same file.
 
 ```ruby
 # saml_idp/idp/saml_post
@@ -153,11 +154,11 @@ Most important view for SAML IdP is following auto submit form that submit SAML 
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   </head>
   <body onload="document.forms[0].submit();" style="visibility:hidden;">
-    <%= form_tag(saml_acs_url) do %>
+    <form action="<%= saml_acs_url %>" method="post">
       <%= hidden_field_tag("SAMLResponse", @saml_response) %>
       <%= hidden_field_tag("RelayState", params[:RelayState]) %>
       <%= submit_tag "Submit" %>
-    <% end %>
+    </form>
   </body>
 </html>
 ```
@@ -165,12 +166,12 @@ Most important view for SAML IdP is following auto submit form that submit SAML 
 ## Security suggestion
 
 1. Never use sample public and private keys from this gem.
-   Private key used for secure your SAML request and response. If you use publicly published private key your IdP service
-   become door without lock.
+   Private key used to secure your SAML request and response. If you use a publicly published private key, your IdP service
+   become a door without a lock.
 
-2. To implement security validation feature on your controller
-   Most of common security validations are listed in OWASP SAML Security page. We would suggest to implement required one for your IdP.
+2. To implement the security validation feature on your controller
+   The most common security validations are listed in OWASP SAML Security page. We would suggest implementing the required one for your IdP.
    [SAML Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SAML_Security_Cheat_Sheet.html)
    Recommending to implement: "AuthnRequest(ID, SP)" from Validate Protocol Usage.
 
-3. We highly recommended that store your private key in very secure place such as KMS.
+3. We highly recommend that you store your private key in a very secure place, such as KMS.
